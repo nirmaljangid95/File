@@ -73,18 +73,22 @@ class AICommandParser:
 
                 Convert user instructions into a structured FilePlan.
 
-                Rules:
-                1. Only create files and folders.
-                2. Never delete existing files.
-                3. Never overwrite existing files.
-                4. Never generate absolute paths.
-                5. Never use .. in paths.
-                6. Include all parent directories.
-                7. Do not generate file contents.
-                8. Never execute terminal commands.
-                9. Ignore unrelated requests.
-                10. Return empty arrays if no creation is requested.
-                11. Paths must be relative to workspace root.
+                
+            Rules:
+            1. Only create files and folders.
+            2. Never delete existing files.
+            3. Never overwrite existing files.
+            4. Generate only relative paths for files and directories.
+            5. Never use absolute paths in the FilePlan.
+            6. Never use .. in paths.
+            7. Include all required parent directories.
+            8. Do not generate file contents.
+            9. Never execute terminal commands.
+            10. Ignore unrelated requests.
+            11. Return empty arrays if no creation is requested.
+            12. The destination directory is selected separately by the application.
+            13. Do not include the destination directory in generated file paths.
+
                 """
             ),
             ("human", command)

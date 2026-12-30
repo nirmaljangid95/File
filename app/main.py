@@ -14,11 +14,17 @@ app = typer.Typer(
 )
 
 
-@app.command()
+@app.command("create")
 def create(
     command: str = typer.Argument(
         ...,
         help="Describe which files and folders to create."
+    ),
+    path: Path = typer.Option(
+        Path.cwd(),
+        "--path",
+        "-p",
+        help="Destination folder where files and folders will be created."
     ),
     yes: bool = typer.Option(
         False,
@@ -27,9 +33,19 @@ def create(
         help="Skip creation confirmation."
     )
 ):
-
     try:
-        root = Path.cwd().resolve(strict=True)
+        # Resolve the user-selected destination.
+        root = path.expanduser().resolve(strict=True)
+
+        if not root.is_dir():
+            raise NotADirectoryError(
+                f"Destination is not a folder: {root}"
+            )
+
+        typer.secho(
+            f"\n📂 Destination: {root}\n",
+            fg=typer.colors.CYAN
+        )
 
         typer.secho(
             "\n🤖 Understanding your command...\n",
@@ -37,7 +53,6 @@ def create(
         )
 
         parser = AICommandParser()
-
         plan = parser.parse(command)
 
         if not plan.directories and not plan.files:

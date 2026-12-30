@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: my-ai-file-agent
+Version: 1.0.0
+Summary: AI-powered file and folder creator CLI
+Requires-Python: >=3.10
+Requires-Dist: langchain
+Requires-Dist: langchain-groq
+Requires-Dist: pydantic
+Requires-Dist: python-dotenv
+Requires-Dist: typer

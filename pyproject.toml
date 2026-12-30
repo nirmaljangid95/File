@@ -1,0 +1,23 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "my-ai-file-agent"
+version = "1.0.0"
+description = "AI-powered file and folder creator CLI"
+requires-python = ">=3.10"
+dependencies = [
+    "langchain",
+    "langchain-groq",
+    "pydantic",
+    "python-dotenv",
+    "typer"
+]
+
+[project.scripts]
+file-agent = "app.main:app"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
